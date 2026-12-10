@@ -802,18 +802,6 @@ static bool nbt_skip(MrBuf *b, int depth)
 
 /* ------------------------------------------------------- chunk decoding ---- */
 
-static unsigned long long bits_val(const unsigned char *p, int n)
-{
-    unsigned long long v = 0;
-    int i;
-    /* palette indices are packed little-endian: the first entry is the low
-     * bits of the first long */
-    for (i = n - 1; i >= 0; --i) {
-        v = (v << 8) | p[i];
-    }
-    return v;
-}
-
 /* Reads one palette container (block states or biomes) and fills 4096 entries.
  * When follow_states is true the entries are mapped onto renderer blocks. */
 static bool read_palette(MrBuf *b, unsigned short *out, int entries, bool follow_states, int *unknown)
@@ -922,7 +910,6 @@ static bool read_palette(MrBuf *b, unsigned short *out, int entries, bool follow
  * section, until the blob is exhausted. Returns true only when it consumed the
  * whole blob and at least one section decoded, which is what makes layout
  * detection reliable. */
-static int g_declared_blocks = 0;
 static int g_section_warn = 0;
 
 static bool parse_sections(const unsigned char *data, size_t len, unsigned short *blocks, int max_sections,
@@ -1896,26 +1883,6 @@ static void config_decline_pack(int sock, int compression, McCipher *cipher,
 /* 1.21.2+ : the server ends the player's tick on receipt of tick_end. Without it
  * the player is "parked" and chunk tracking never starts (no chunks at all). */
 
-/* Some servers only start chunk tracking after the play-state settings packet,
- * which carries the view distance used for streaming. */
-static void play_send_settings(int sock, int compression, McCipher *cipher)
-{
-    unsigned char out[256];
-    MwBuf w;
-    mw_init(&w, out, sizeof(out));
-    mw_varint(&w, SRV_PLAY_SETTINGS);
-    mw_string(&w, "zh_cn");
-    mw_byte(&w, 4);
-    mw_varint(&w, 0);
-    mw_byte(&w, 1);
-    mw_byte(&w, 0x7F);
-    mw_varint(&w, 1);
-    mw_byte(&w, 0);
-    mw_byte(&w, 1);
-    mw_varint(&w, 0);
-    mc_send_frame(sock, compression, cipher, w.data, w.len);
-}
-
 static void play_send_tick_end(int sock, int compression, McCipher *cipher, int id)
 {
     unsigned char out[8];
@@ -1962,38 +1929,6 @@ static void cfg_dump(const unsigned char *frame, size_t len)
     fwrite(head, 4, 1, g_cfg_dump);
     fwrite(frame, 1, len, g_cfg_dump);
     fflush(g_cfg_dump);
-}
-
-static void cfg_dump_close(void)
-{
-    if (g_cfg_dump != NULL) {
-        long pos = ftell(g_cfg_dump);
-        unsigned count = 0;
-        if (pos > 8) {
-            /* count the records we wrote */
-            fseek(g_cfg_dump, 8, SEEK_SET);
-            {
-                long p = 8;
-                while (p < pos) {
-                    unsigned char h[4];
-                    unsigned n;
-                    fseek(g_cfg_dump, p, SEEK_SET);
-                    if (fread(h, 4, 1, g_cfg_dump) != 1) {
-                        break;
-                    }
-                    n = (unsigned)h[0] | ((unsigned)h[1] << 8) | ((unsigned)h[2] << 16) |
-                        ((unsigned)h[3] << 24);
-                    p += 4 + (long)n;
-                    count++;
-                }
-            }
-            fseek(g_cfg_dump, 4, SEEK_SET);
-            fwrite(&count, 4, 1, g_cfg_dump);
-        }
-        fclose(g_cfg_dump);
-        g_cfg_dump = NULL;
-        mc_logf("join: recorded %u config packets -> build/config_replay.bin", count);
-    }
 }
 
 static void play_send_chat(JoinSession *js, int sock, int compression, McCipher *cipher)
