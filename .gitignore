@@ -1,0 +1,34 @@
+# build output
+build/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# screenshots and logs
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.log
+*.log.gz
+
+# local tooling scratch
+tools/ref/node_modules/
+**/__pycache__/
+*.pyc
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# harness state (rewind snapshots), never part of the project
+.dsh/
