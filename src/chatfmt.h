@@ -13,7 +13,6 @@
 
 /* § codes produced: 0-9 a-f colours, §l bold, §o italic, §n underline,
  * §m strikethrough, §k obfuscated, §r reset. */
-void chat_component_json(const char *json, char *out, size_t cap);
 void chat_component_nbt(const unsigned char *data, size_t len, char *out, size_t cap);
 void chat_component_nbt_ex(const unsigned char *data, size_t len, char *out, size_t cap,
                            char *click, size_t click_cap);

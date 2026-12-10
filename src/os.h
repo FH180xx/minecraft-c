@@ -15,8 +15,6 @@ void os_capture_mouse(bool on);
 void os_copy_clipboard(const char *utf8);
 /* Reads Unicode text from the clipboard as UTF-8; returns buf (empty on fail). */
 const char *os_get_clipboard_utf8(char *buf, size_t cap);
-void os_request_quit();
-void os_show_error(const char *msg);
 /* Reads the current back buffer and writes a PNG. Returns false on failure. */
 bool os_save_screenshot(int w, int h, const char *path_utf8);
 bool os_make_screenshot_dir(void);

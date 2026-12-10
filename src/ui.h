@@ -27,9 +27,6 @@ void ui_end(void);
 float ui_scale(void);
 float ui_w(void);
 float ui_h(void);
-float ui_to_px(float dp);
-float ui_to_dp(float px);
-
 /* Flushes whatever is batched (needed before scissor changes). */
 void ui_flush(void);
 void ui_clip_push(Rect r);
@@ -64,7 +61,6 @@ void ui_text_center_in(Rect box, const char *s, const TextStyle *st, Color col);
 void ui_text_ellipsis(float x, float y_top, float max_w, const char *s, const TextStyle *st,
                       Color col);
 float ui_text_width(const char *s, const TextStyle *st);
-float ui_line_height(const TextStyle *st);
 float ui_text_wrapped(float x, float y_top, float max_w, const char *s, const TextStyle *st,
                       Color col);
 float ui_text_height_wrapped(float max_w, const char *s, const TextStyle *st);

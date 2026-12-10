@@ -563,18 +563,6 @@ const char *os_get_clipboard_utf8(char *buf, size_t cap)
     return buf;
 }
 
-void os_request_quit(void)
-{
-    if (g_app != NULL && g_app->hwnd != NULL) {
-        PostMessageW(g_app->hwnd, WM_CLOSE, 0, 0);
-    }
-}
-
-void os_show_error(const char *msg)
-{
-    show_error_box(msg);
-}
-
 static void ensure_parent_dir(const char *path)
 {
     char dir[512];

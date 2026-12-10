@@ -110,8 +110,6 @@ void world_generate(World *w);
 void world_build_meshes(World *w);
 /* Time-sliced variant: begin, then call step once per frame until it returns 0. */
 void world_mesh_begin(World *w);
-int world_mesh_step(World *w, int max_chunks);
-
 /* --- server chunk window (absolute chunk coordinates) --------------------- */
 
 /* Anchors the local 8x8 window: local chunk (0,0) is absolute chunk (cx,cz).

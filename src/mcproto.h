@@ -41,7 +41,6 @@ int mr_int(MrBuf *b);
 int mr_short(MrBuf *b);
 int mr_ushort(MrBuf *b);
 unsigned char mr_byte(MrBuf *b);
-long long mr_position(MrBuf *b);
 /* Copies a VarInt-prefixed UTF-8 string; returns false when it does not fit. */
 bool mr_string(MrBuf *b, char *out, size_t cap);
 bool mr_skip(MrBuf *b, size_t n);
@@ -81,6 +80,4 @@ bool mc_send_frame(int sock, int compression, McCipher *cipher, const unsigned c
                    size_t len);
 
 /* zlib helpers from the protocol's point of view */
-bool mc_unpack(unsigned char **out, size_t *out_len);
-
 #endif /* MC_MCPROTO_H */

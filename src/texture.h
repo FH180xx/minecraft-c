@@ -38,8 +38,6 @@ bool tex_pack_load_file(const char *utf8_path);
 void tex_pack_unload(void);
 bool tex_pack_get(const char *name, int *w, int *h, unsigned char **px);
 int tex_pack_count(void);
-const char *tex_pack_name(int i);
-
 /* Builds the array texture. Missing entries become a magenta/black checker so
  * the game still starts when the texture set is not where it expects it. */
 GLuint tex_array_build(const TexLayer *layers, int count, int *out_size);
@@ -54,6 +52,4 @@ void tex_set_block_array(unsigned int tex);
 
 /* Directory search list, most specific first (fallback when no pack exists). */
 void tex_set_search_paths(const char *const *dirs, int count);
-const char *tex_last_dir_used(void);
-
 #endif /* MC_TEXTURE_H */

@@ -1270,14 +1270,6 @@ void world_mesh_begin(World *w)
     w->mesh_active = true;
 }
 
-int world_mesh_step(World *w, int max_chunks)
-{
-    if (w == NULL || !w->mesh_active) {
-        return 0;
-    }
-    return world_flush_meshes(w, (float)(w->sx / 2), (float)(w->sz / 2), max_chunks);
-}
-
 void world_build_meshes(World *w)
 {
     int total = 0;

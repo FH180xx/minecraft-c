@@ -553,16 +553,6 @@ float ui_h(void)
     return U.h_dp;
 }
 
-float ui_to_px(float dp)
-{
-    return dp * U.scale;
-}
-
-float ui_to_dp(float px)
-{
-    return px / U.scale;
-}
-
 void ui_clip_push(Rect r)
 {
     Rect cur;
@@ -833,11 +823,6 @@ float ui_text_width(const char *s, const TextStyle *st)
     }
     return text_measure(s, st->size * U.scale, st->weight, st->face, st->tracking * U.scale) /
            U.scale;
-}
-
-float ui_line_height(const TextStyle *st)
-{
-    return st != NULL ? st->line : 0.0f;
 }
 
 /* Width of the first `bytes` bytes of a UTF-8 string, in dp. */

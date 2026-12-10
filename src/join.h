@@ -211,7 +211,6 @@ bool join_has_chunks_around(JoinSession *js, int cx, int cz);
  * current view). Returns the number copied; capped at 64. */
 int join_player_names(JoinSession *js, char out[][32], int cap);
 bool join_take_teleport(JoinSession *js, double pos[3], float *yaw, float *pitch);
-int join_take_chat(JoinSession *js, char out[][512], int cap);
 int join_take_chat_link(JoinSession *js, char out[][512], char links[][256], int cap);
 
 /* --- server inventory (window 0) ------------------------------------------- */
@@ -254,8 +253,6 @@ void join_set_movement(JoinSession *js, double x, double y, double z, float yaw,
                        bool on_ground);
 
 /* The world<->server offset that join_fill_world used. */
-void join_set_center(JoinSession *js, int cx, int cz);
-
 /* Ask the worker to send ServerboundPlayerLoaded again. Call once the world is
  * on screen; some servers ignore the packet that arrives during the initial
  * teleport and keep the player in "loading terrain" until they time out. */
@@ -281,9 +278,6 @@ int join_stream_world(JoinSession *js, World *w, int origin_cx, int origin_cz);
 /* Maps a vanilla block-state id onto this renderer's block ids (0 = air). */
 /* Converts the server's player position into this world's coordinates. */
 /* Converts the server's player position into this world's coordinates. */
-bool join_world_pos(const JoinSession *js, const World *w, int center_cx, int center_cz,
-                    double out[3]);
-
 unsigned short join_block_from_state(int state_id);
 
 #endif /* MC_JOIN_H */

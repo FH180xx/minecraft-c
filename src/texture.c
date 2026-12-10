@@ -58,11 +58,6 @@ void tex_set_search_paths(const char *const *dirs, int count)
     }
 }
 
-const char *tex_last_dir_used(void)
-{
-    return g_used;
-}
-
 /* ------------------------------------------------------------------ WIC ---- */
 
 static bool wic_decode(IWICImagingFactory *fac, IWICBitmapDecoder *dec, int *w, int *h,
@@ -420,14 +415,6 @@ bool tex_pack_get(const char *name, int *w, int *h, unsigned char **px)
 int tex_pack_count(void)
 {
     return g_pack.count;
-}
-
-const char *tex_pack_name(int i)
-{
-    if (i < 0 || i >= g_pack.count) {
-        return "";
-    }
-    return g_pack.ent[i].name;
 }
 
 /* --------------------------------------------------------------- arrays ---- */

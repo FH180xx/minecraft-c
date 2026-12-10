@@ -432,29 +432,6 @@ static void component_json(JP *j, Style parent, Sink *out, int depth)
     skip_value(j);
 }
 
-void chat_component_json(const char *json, char *out, size_t cap)
-{
-    JP j;
-    Style st = style_reset();
-    Sink sink;
-    if (out == NULL || cap < 8) {
-        return;
-    }
-    out[0] = 0;
-    if (json == NULL || json[0] == 0) {
-        return;
-    }
-    j.p = json;
-    j.end = json + strlen(json);
-    sink.out = out;
-    sink.cap = cap;
-    sink.len = 0;
-    sink.click = NULL;
-    sink.click_cap = 0;
-    component_json(&j, st, &sink, 0);
-    out[sink.len] = 0;
-}
-
 /* ----------------------------------------------------------------- NBT ------ */
 
 typedef struct {

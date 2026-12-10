@@ -102,11 +102,6 @@ long long mr_long(MrBuf *b)
     return (long long)v;
 }
 
-long long mr_position(MrBuf *b)
-{
-    return mr_long(b);
-}
-
 bool mr_string(MrBuf *b, char *out, size_t cap)
 {
     int len = mr_varint(b);
@@ -477,13 +472,6 @@ bool mc_send_frame(int sock, int compression, McCipher *cipher, const unsigned c
         free(frame);
         return ok;
     }
-}
-
-bool mc_unpack(unsigned char **out, size_t *out_len)
-{
-    (void)out;
-    (void)out_len;
-    return false;
 }
 
 void mw_float(MwBuf *w, float v)

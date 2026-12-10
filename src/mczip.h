@@ -23,8 +23,6 @@ void mczip_close(McZip *z);
 
 int mczip_count(const McZip *z);
 const char *mczip_name(const McZip *z, int index);
-unsigned long mczip_size(const McZip *z, int index);
-
 /* Case-sensitive lookup by full entry name ("assets/minecraft/..."). -1 when
  * the jar does not contain it. */
 int mczip_find(const McZip *z, const char *name);

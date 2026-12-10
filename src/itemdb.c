@@ -169,16 +169,6 @@ void itemdb_init(const char *asset_dir)
             g_gl);
 }
 
-bool itemdb_ready(void)
-{
-    return g_inited && g_items > 0;
-}
-
-int itemdb_count(void)
-{
-    return g_items;
-}
-
 unsigned int itemdb_texture(void)
 {
     return g_gl;
@@ -204,12 +194,6 @@ int itemdb_layer(const char *item_id)
 {
     ItemEntry *e = find_item(item_id);
     return e != NULL ? e->layer : -1;
-}
-
-const char *itemdb_texture_name(const char *item_id)
-{
-    ItemEntry *e = find_item(item_id);
-    return e != NULL ? e->tex : "";
 }
 
 const char *itemdb_name(const char *item_id)

@@ -153,17 +153,13 @@ bool inventory_save(Inventory *inv);
  * backpack is owned by a server session (window 0 is the only source then). */
 void inventory_set_persist_enabled(bool on);
 bool inventory_persist_enabled(void);
-void inventory_free(Inventory *inv);
-
 /* ---------------------------------------------------------------- item info */
 
 ItemInfo item_info(unsigned short id);
 const char *item_name(unsigned short id);
 /* Jar item id (e.g. "iron_sword") used to look up the real item texture. */
 const char *item_texture_name(unsigned short id);
-unsigned int item_color(unsigned short id);
 unsigned short item_max_stack(unsigned short id);
-bool item_is_block(unsigned short id);
 int item_armor_slot(unsigned short id);
 int item_armor_points(unsigned short id);
 int item_total_armor(const Inventory *inv);
@@ -176,12 +172,8 @@ const char *item_category_name(int category);
 /* ---------------------------------------------------------------- inventory */
 
 ItemStack *inv_slot(Inventory *inv, int zone, int index);
-const ItemStack *inv_slot_const(const Inventory *inv, int zone, int index);
 int inventory_add(Inventory *inv, unsigned short id, int count);
-int inventory_add_hotbar(Inventory *inv, unsigned short id, int count);
 int inventory_count(const Inventory *inv, unsigned short id);
-int inventory_remove(Inventory *inv, unsigned short id, int count);
-bool inventory_has_space(const Inventory *inv, unsigned short id, int count);
 void inventory_sort(Inventory *inv);
 void inventory_quick_move(Inventory *inv, int zone, int index);
 void inventory_return_cursor(Inventory *inv);

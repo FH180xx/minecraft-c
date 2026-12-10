@@ -498,11 +498,6 @@ void lan_stop(LanServer *s)
     mc_logf("lan: stopped");
 }
 
-int lan_players(LanServer *s)
-{
-    return s != NULL ? (int)s->players : 0;
-}
-
 void lan_status(LanServer *s, char *out, size_t cap)
 {
     if (s == NULL) {

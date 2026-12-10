@@ -1293,22 +1293,6 @@ bool assets_apply(AssetGate *g)
     return true;
 }
 
-const char *assets_phase_text(const AssetGate *g)
-{
-    switch (g->phase) {
-    case ASSET_IDLE:
-        return "等待选择 jar";
-    case ASSET_LOADING:
-        return "正在读取";
-    case ASSET_OK:
-        return "资源已就绪";
-    case ASSET_FAILED:
-        return "读取失败";
-    default:
-        return "?";
-    }
-}
-
 bool assets_open_folder(AssetGate *g)
 {
     WCHAR wide[1024];

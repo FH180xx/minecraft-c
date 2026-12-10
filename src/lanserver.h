@@ -24,6 +24,4 @@ void lan_stop(LanServer *s);
 void lan_status(LanServer *s, char *out, size_t cap);
 
 /* How many clients are connected right now. */
-int lan_players(LanServer *s);
-
 #endif /* MC_LANSERVER_H */

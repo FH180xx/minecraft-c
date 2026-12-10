@@ -18,11 +18,7 @@ void itemdb_shutdown(void);
 
 /* Texture array layer for an item id (namespace optional), or -1. */
 int itemdb_layer(const char *item_id);
-const char *itemdb_texture_name(const char *item_id);
 /* Chinese display name from the jar's lang file, or the bare id. */
 const char *itemdb_name(const char *item_id);
 unsigned int itemdb_texture(void);
-int itemdb_count(void);
-bool itemdb_ready(void);
-
 #endif /* MC_ITEMDB_H */

@@ -74,7 +74,6 @@ void assets_poll(AssetGate *g);
 bool assets_apply(AssetGate *g);
 
 bool assets_ready(const AssetGate *g);
-const char *assets_phase_text(const AssetGate *g);
 bool assets_open_folder(AssetGate *g);
 void assets_reset(AssetGate *g);
 

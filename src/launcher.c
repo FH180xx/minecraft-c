@@ -142,22 +142,6 @@ const char *launcher_kind_name(const LoginInfo *li)
     }
 }
 
-const char *launcher_kind_subtitle(const LoginInfo *li)
-{
-    switch (launcher_kind(li)) {
-    case LOGIN_MSA:
-        return "Xbox Live 令牌";
-    case LOGIN_MOJANG:
-        return "旧版 Mojang 令牌";
-    case LOGIN_LEGACY:
-        return li->token_equals_uuid ? "accessToken = UUID" : "启动器替代令牌";
-    case LOGIN_OTHER:
-        return "自定义 userType";
-    default:
-        return "未收到启动参数";
-    }
-}
-
 const char *launcher_tag(const LoginInfo *li)
 {
     switch (launcher_kind(li)) {

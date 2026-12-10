@@ -40,19 +40,6 @@ static unsigned short state_to_block(int state_id)
     return MC_KIND_OF_STATE[state_id];
 }
 
-/* Converts the server's player position into this world's coordinates. */
-bool join_world_pos(const JoinSession *js, const World *w, int center_cx, int center_cz,
-                    double out[3])
-{
-    if (js->pos[1] == 0.0) {
-        return false;
-    }
-    out[0] = js->pos[0] - (double)(center_cx * 16) + (double)(w->sx / 2);
-    out[1] = js->pos[1] + 64.0; /* 1.18+ worlds start at y = -64 */
-    out[2] = js->pos[2] - (double)(center_cz * 16) + (double)(w->sz / 2);
-    return true;
-}
-
 /* ------------------------------------------------------------------ lock --- */
 
 static void lock(JoinSession *js)
@@ -1274,11 +1261,6 @@ static void chat_in_push(JoinSession *js, const char *text, const char *click)
     unlock(js);
 }
 
-int join_take_chat(JoinSession *js, char out[][512], int cap)
-{
-    return join_take_chat_link(js, out, NULL, cap);
-}
-
 int join_take_chat_link(JoinSession *js, char out[][512], char links[][256], int cap)
 {
     int n = 0;
@@ -1365,14 +1347,6 @@ void join_set_movement(JoinSession *js, double x, double y, double z, float yaw,
     js->my_pitch = pitch;
     js->my_on_ground = on_ground;
     js->my_valid = true;
-    unlock(js);
-}
-
-void join_set_center(JoinSession *js, int cx, int cz)
-{
-    lock(js);
-    js->centre_cx = cx;
-    js->centre_cz = cz;
     unlock(js);
 }
 

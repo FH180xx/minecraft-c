@@ -299,19 +299,9 @@ const char *item_texture_name(unsigned short id)
     }
 }
 
-unsigned int item_color(unsigned short id)
-{
-    return item_info(id).color;
-}
-
 unsigned short item_max_stack(unsigned short id)
 {
     return item_info(id).max_stack;
-}
-
-bool item_is_block(unsigned short id)
-{
-    return id > 0 && id < MC_KIND_COUNT;
 }
 
 int item_armor_slot(unsigned short id)
@@ -477,11 +467,6 @@ ItemStack *inv_slot(Inventory *inv, int zone, int index)
     return NULL;
 }
 
-const ItemStack *inv_slot_const(const Inventory *inv, int zone, int index)
-{
-    return inv_slot((Inventory *)inv, zone, index);
-}
-
 static int stack_room(const ItemStack *s, unsigned short id, int max)
 {
     if (s->id == 0) {
@@ -520,11 +505,6 @@ static int inventory_space_for(const Inventory *inv, unsigned short id, int max)
     /* The cursor is not a destination for crafted output, so it deliberately
      * does not count as room here. */
     return space_in_zone(inv, 0, INV_MAIN + INV_HOTBAR, id, max);
-}
-
-bool inventory_has_space(const Inventory *inv, unsigned short id, int count)
-{
-    return inventory_space_for(inv, id, item_max_stack(id)) >= count;
 }
 
 static int add_to_zone(Inventory *inv, int first, int last, unsigned short id, int count)
@@ -577,45 +557,6 @@ int inventory_add(Inventory *inv, unsigned short id, int count)
         inv->dirty = true;
     }
     return added;
-}
-
-int inventory_add_hotbar(Inventory *inv, unsigned short id, int count)
-{
-    int added = add_to_zone(inv, INV_MAIN, INV_MAIN + INV_HOTBAR, id, count);
-    if (added < count) {
-        added += add_to_zone(inv, 0, INV_MAIN, id, count - added);
-    }
-    if (added > 0) {
-        inv->dirty = true;
-    }
-    return added;
-}
-
-int inventory_remove(Inventory *inv, unsigned short id, int count)
-{
-    int removed = 0;
-    int i;
-    if (count <= 0) {
-        return 0;
-    }
-    for (i = 0; i < INV_MAIN + INV_HOTBAR && removed < count; ++i) {
-        ItemStack *s = &inv->slots[i];
-        if (s->id == id && s->count > 0) {
-            int n = s->count;
-            if (n > count - removed) {
-                n = count - removed;
-            }
-            s->count = (uint8_t)(s->count - n);
-            if (s->count == 0) {
-                s->id = 0;
-            }
-            removed += n;
-        }
-    }
-    if (removed > 0) {
-        inv->dirty = true;
-    }
-    return removed;
 }
 
 static void sort_zone(Inventory *inv, int first, int last)
@@ -1395,13 +1336,6 @@ void inventory_init(Inventory *inv, const char *path)
         inventory_reset(inv);
         inventory_seed_start_kit(inv);
         mc_logf("inventory: new profile at %s", inv->path);
-    }
-}
-
-void inventory_free(Inventory *inv)
-{
-    if (inv != NULL && inv->dirty) {
-        inventory_save(inv);
     }
 }
 

@@ -227,14 +227,6 @@ const char *mczip_name(const McZip *z, int index)
     return z->ent[index].name;
 }
 
-unsigned long mczip_size(const McZip *z, int index)
-{
-    if (z == NULL || index < 0 || index >= z->count) {
-        return 0;
-    }
-    return (unsigned long)z->ent[index].uncomp;
-}
-
 int mczip_find(const McZip *z, const char *name)
 {
     unsigned int h;
