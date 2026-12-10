@@ -67,6 +67,11 @@ extern PFNWGLSWAPINTERVALEXTPROC glp_wglSwapIntervalEXT;
 /* Load the 3.3 entry points. Returns false (with a message in mc_gl_err). */
 bool gl_load_procs(void);
 
+/* Compile one stage / a linked program from two sources. Both log the driver's
+ * error text through mc_logf with `label` in front, and return 0 on failure. */
+GLuint mc_gl_compile(GLenum type, const char *src, const char *label);
+GLuint mc_gl_program(const char *vs_src, const char *fs_src, const char *label);
+
 extern char mc_gl_err[512];
 
 #define glGenBuffers glp_GenBuffers

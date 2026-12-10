@@ -485,23 +485,6 @@ int entity_model_tex_h(const McEntityModel *m)
 
 /* ------------------------------------------------------------------ GL ----- */
 
-static GLuint compile(GLenum type, const char *src, const char *label)
-{
-    GLuint sh = glCreateShader(type);
-    GLint ok = 0;
-    glShaderSource(sh, 1, &src, NULL);
-    glCompileShader(sh);
-    glGetShaderiv(sh, GL_COMPILE_STATUS, &ok);
-    if (!ok) {
-        char log[1024];
-        glGetShaderInfoLog(sh, sizeof(log), NULL, log);
-        mc_logf("entity: %s shader error: %s", label, log);
-        glDeleteShader(sh);
-        return 0;
-    }
-    return sh;
-}
-
 static const char *VS =
     "#version 330 core\n"
     "layout(location=0) in vec3 a_pos;\n"
@@ -530,31 +513,11 @@ static const char *FS =
 
 bool entity_render_init(void)
 {
-    GLuint vs;
-    GLuint fs;
-    GLint ok = 0;
-
     if (g_prog != 0) {
         return true;
     }
-    vs = compile(GL_VERTEX_SHADER, VS, "vertex");
-    fs = compile(GL_FRAGMENT_SHADER, FS, "fragment");
-    if (vs == 0 || fs == 0) {
-        return false;
-    }
-    g_prog = glCreateProgram();
-    glAttachShader(g_prog, vs);
-    glAttachShader(g_prog, fs);
-    glLinkProgram(g_prog);
-    glGetProgramiv(g_prog, GL_LINK_STATUS, &ok);
-    glDeleteShader(vs);
-    glDeleteShader(fs);
-    if (!ok) {
-        char log[1024];
-        glGetProgramInfoLog(g_prog, sizeof(log), NULL, log);
-        mc_logf("entity: link error: %s", log);
-        glDeleteProgram(g_prog);
-        g_prog = 0;
+    g_prog = mc_gl_program(VS, FS, "entity");
+    if (g_prog == 0) {
         return false;
     }
     g_u_mvp = glGetUniformLocation(g_prog, "u_mvp");

@@ -212,23 +212,6 @@ static const char *FS =
     "}\n";
 
 
-static GLuint compile(GLenum type, const char *src, const char *label)
-{
-    GLuint sh = glCreateShader(type);
-    GLint ok = 0;
-    glShaderSource(sh, 1, &src, NULL);
-    glCompileShader(sh);
-    glGetShaderiv(sh, GL_COMPILE_STATUS, &ok);
-    if (!ok) {
-        char log[1024];
-        glGetShaderInfoLog(sh, sizeof(log), NULL, log);
-        mc_logf("world: %s shader error: %s", label, log);
-        glDeleteShader(sh);
-        return 0;
-    }
-    return sh;
-}
-
 /* -------------------------------------------------------------- shadow map */
 
 /* One square depth map covers the whole local world (the sun's ortho box is
@@ -282,10 +265,6 @@ static const char *SHADOW_FS =
 
 static bool shadow_init(void)
 {
-    GLuint vs;
-    GLuint fs;
-    GLint ok = 0;
-
     glGenFramebuffers(1, &g_shadow_fbo);
     glBindFramebuffer(GL_FRAMEBUFFER, g_shadow_fbo);
     glGenTextures(1, &g_shadow_tex);
@@ -299,32 +278,18 @@ static bool shadow_init(void)
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, g_shadow_tex, 0);
     glDrawBuffer(GL_NONE);
     glReadBuffer(GL_NONE);
-    ok = glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glBindTexture(GL_TEXTURE_2D, 0);
-    if (!ok) {
-        mc_logf("world: shadow framebuffer incomplete, shadows off");
-        return false;
+    {
+        GLint ok = glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        glBindTexture(GL_TEXTURE_2D, 0);
+        if (!ok) {
+            mc_logf("world: shadow framebuffer incomplete, shadows off");
+            return false;
+        }
     }
 
-    vs = compile(GL_VERTEX_SHADER, SHADOW_VS, "shadow vertex");
-    fs = compile(GL_FRAGMENT_SHADER, SHADOW_FS, "shadow fragment");
-    if (vs == 0 || fs == 0) {
-        return false;
-    }
-    g_shadow_prog = glCreateProgram();
-    glAttachShader(g_shadow_prog, vs);
-    glAttachShader(g_shadow_prog, fs);
-    glLinkProgram(g_shadow_prog);
-    glGetProgramiv(g_shadow_prog, GL_LINK_STATUS, &ok);
-    glDeleteShader(vs);
-    glDeleteShader(fs);
-    if (!ok) {
-        char log[1024];
-        glGetProgramInfoLog(g_shadow_prog, sizeof(log), NULL, log);
-        mc_logf("world: shadow link error: %s", log);
-        glDeleteProgram(g_shadow_prog);
-        g_shadow_prog = 0;
+    g_shadow_prog = mc_gl_program(SHADOW_VS, SHADOW_FS, "world shadow");
+    if (g_shadow_prog == 0) {
         return false;
     }
     g_sh_mvp = glGetUniformLocation(g_shadow_prog, "u_mvp");
@@ -395,24 +360,8 @@ static void shadow_render(const World *w, const WorldEnv *env, int render_chunks
 
 bool world_render_init(void)
 {
-    GLuint vs = compile(GL_VERTEX_SHADER, VS, "vertex");
-    GLuint fs = compile(GL_FRAGMENT_SHADER, FS, "fragment");
-    GLint ok = 0;
-
-    if (vs == 0 || fs == 0) {
-        return false;
-    }
-    g_prog = glCreateProgram();
-    glAttachShader(g_prog, vs);
-    glAttachShader(g_prog, fs);
-    glLinkProgram(g_prog);
-    glGetProgramiv(g_prog, GL_LINK_STATUS, &ok);
-    glDeleteShader(vs);
-    glDeleteShader(fs);
-    if (!ok) {
-        char log[1024];
-        glGetProgramInfoLog(g_prog, sizeof(log), NULL, log);
-        mc_logf("world: link error: %s", log);
+    g_prog = mc_gl_program(VS, FS, "world");
+    if (g_prog == 0) {
         return false;
     }
     g_u_mvp = glGetUniformLocation(g_prog, "u_mvp");
@@ -1830,28 +1779,11 @@ static const char *LINE_FS =
 
 static void line_init(void)
 {
-    GLuint vs;
-    GLuint fs;
-    GLint ok = 0;
-
     if (g_line_prog != 0) {
         return;
     }
-    vs = compile(GL_VERTEX_SHADER, LINE_VS, "line-vs");
-    fs = compile(GL_FRAGMENT_SHADER, LINE_FS, "line-fs");
-    if (vs == 0 || fs == 0) {
-        return;
-    }
-    g_line_prog = glCreateProgram();
-    glAttachShader(g_line_prog, vs);
-    glAttachShader(g_line_prog, fs);
-    glLinkProgram(g_line_prog);
-    glGetProgramiv(g_line_prog, GL_LINK_STATUS, &ok);
-    glDeleteShader(vs);
-    glDeleteShader(fs);
-    if (!ok) {
-        glDeleteProgram(g_line_prog);
-        g_line_prog = 0;
+    g_line_prog = mc_gl_program(LINE_VS, LINE_FS, "world outline");
+    if (g_line_prog == 0) {
         return;
     }
     g_line_mvp = glGetUniformLocation(g_line_prog, "u_mvp");

@@ -56,3 +56,60 @@ bool gl_load_procs(void)
     }
     return ok;
 }
+
+/* ---------------------------------------------------------------- shaders -- */
+
+/* One compile/link path for every program in the project: the world, the
+ * shadow map, the entity models and the two UI shaders all go through here, so
+ * a driver's (useless) error log always ends up in mc.log with a label. */
+GLuint mc_gl_compile(GLenum type, const char *src, const char *label)
+{
+    GLuint sh = glCreateShader(type);
+    GLint ok = 0;
+
+    glShaderSource(sh, 1, &src, NULL);
+    glCompileShader(sh);
+    glGetShaderiv(sh, GL_COMPILE_STATUS, &ok);
+    if (!ok) {
+        char log[2048];
+        glGetShaderInfoLog(sh, sizeof(log), NULL, log);
+        mc_logf("%s: %s shader error: %s", label,
+                type == GL_VERTEX_SHADER ? "vertex" : "fragment", log);
+        glDeleteShader(sh);
+        return 0;
+    }
+    return sh;
+}
+
+GLuint mc_gl_program(const char *vs_src, const char *fs_src, const char *label)
+{
+    GLuint vs = mc_gl_compile(GL_VERTEX_SHADER, vs_src, label);
+    GLuint fs = mc_gl_compile(GL_FRAGMENT_SHADER, fs_src, label);
+    GLuint p;
+    GLint ok = 0;
+
+    if (vs == 0 || fs == 0) {
+        if (vs != 0) {
+            glDeleteShader(vs);
+        }
+        if (fs != 0) {
+            glDeleteShader(fs);
+        }
+        return 0;
+    }
+    p = glCreateProgram();
+    glAttachShader(p, vs);
+    glAttachShader(p, fs);
+    glLinkProgram(p);
+    glGetProgramiv(p, GL_LINK_STATUS, &ok);
+    glDeleteShader(vs);
+    glDeleteShader(fs);
+    if (!ok) {
+        char log[2048];
+        glGetProgramInfoLog(p, sizeof(log), NULL, log);
+        mc_logf("%s: link error: %s", label, log);
+        glDeleteProgram(p);
+        return 0;
+    }
+    return p;
+}

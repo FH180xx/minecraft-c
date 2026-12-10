@@ -205,53 +205,6 @@ static const char *kTextFS =
     "  fragColor = vec4(v_color.rgb, alpha);\n"
     "}\n";
 
-static GLuint compile_shader(GLenum type, const char *src)
-{
-    GLuint sh = glCreateShader(type);
-    GLint ok = 0;
-    glShaderSource(sh, 1, &src, NULL);
-    glCompileShader(sh);
-    glGetShaderiv(sh, GL_COMPILE_STATUS, &ok);
-    if (!ok) {
-        char log[2048];
-        GLsizei n = 0;
-        glGetShaderInfoLog(sh, (GLsizei)sizeof(log), &n, log);
-        log[n < (GLsizei)sizeof(log) ? n : (GLsizei)sizeof(log) - 1] = 0;
-        mc_logf("shader compile failed (%s): %s", type == GL_VERTEX_SHADER ? "vs" : "fs", log);
-        glDeleteShader(sh);
-        return 0;
-    }
-    return sh;
-}
-
-static GLuint build_program(const char *vs_src, const char *fs_src)
-{
-    GLuint vs = compile_shader(GL_VERTEX_SHADER, vs_src);
-    GLuint fs = compile_shader(GL_FRAGMENT_SHADER, fs_src);
-    GLuint p;
-    GLint ok = 0;
-    if (vs == 0 || fs == 0) {
-        return 0;
-    }
-    p = glCreateProgram();
-    glAttachShader(p, vs);
-    glAttachShader(p, fs);
-    glLinkProgram(p);
-    glGetProgramiv(p, GL_LINK_STATUS, &ok);
-    glDeleteShader(vs);
-    glDeleteShader(fs);
-    if (!ok) {
-        char log[2048];
-        GLsizei n = 0;
-        glGetProgramInfoLog(p, (GLsizei)sizeof(log), &n, log);
-        log[n < (GLsizei)sizeof(log) ? n : (GLsizei)sizeof(log) - 1] = 0;
-        mc_logf("program link failed: %s", log);
-        glDeleteProgram(p);
-        return 0;
-    }
-    return p;
-}
-
 /* --------------------------------------------------------------- init / draw */
 
 /* Blend and depth state are set per batch: the 3D pass in front of the HUD
@@ -391,8 +344,8 @@ bool ui_init(void)
     memset(&U, 0, sizeof(U));
     U.scale = 1.0f;
 
-    U.prog_rect = build_program(kRectVS, kRectFS);
-    U.prog_text = build_program(kTextVS, kTextFS);
+    U.prog_rect = mc_gl_program(kRectVS, kRectFS, "ui rect");
+    U.prog_text = mc_gl_program(kTextVS, kTextFS, "ui text");
     if (U.prog_rect == 0 || U.prog_text == 0) {
         return false;
     }
