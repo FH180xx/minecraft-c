@@ -139,29 +139,6 @@ Mat4 mat4_translate(float x, float y, float z)
     return r;
 }
 
-Mat4 mat4_camera_rot(float yaw_deg, float pitch_deg)
-{
-    float yaw = yaw_deg * MC_PI / 180.0f;
-    float pitch = pitch_deg * MC_PI / 180.0f;
-    float cy = cosf(yaw);
-    float sy = sinf(yaw);
-    float cp = cosf(pitch);
-    float sp = sinf(pitch);
-    Mat4 r = mat4_identity();
-
-    /* rotation = Rx(pitch) * Ry(yaw), forward is -Z before rotation */
-    r.m[0] = cy;
-    r.m[1] = 0.0f;
-    r.m[2] = -sy;
-    r.m[4] = sp * sy;
-    r.m[5] = cp;
-    r.m[6] = sp * cy;
-    r.m[8] = cp * sy;
-    r.m[9] = -sp;
-    r.m[10] = cp * cy;
-    return r;
-}
-
 bool gfx3d_project(Mat4 view, Mat4 proj, Vec3 p, float *sx, float *sy)
 {
     /* clip = proj * view * (p,1); both matrices are column-major */

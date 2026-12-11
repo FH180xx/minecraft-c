@@ -563,7 +563,7 @@ BlkId world_get(const World *w, int x, int y, int z)
     return w->blocks[idx(w, x, y, z)];
 }
 
-unsigned char world_sky_get(const World *w, int x, int y, int z)
+static unsigned char world_sky_get(const World *w, int x, int y, int z)
 {
     if (w == NULL || w->sky == NULL) {
         return 15;
@@ -1208,7 +1208,7 @@ int world_flush_meshes(World *w, float fx, float fz, int budget)
     return w->dirty_count;
 }
 
-void world_mesh_begin(World *w)
+static void world_mesh_begin(World *w)
 {
     if (w == NULL) {
         return;

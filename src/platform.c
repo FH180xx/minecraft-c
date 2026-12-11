@@ -9,6 +9,7 @@
 #include "log.h"
 #include "os.h"
 #include "pngsave.h"
+#include "version.h"
 
 #include <shellapi.h>
 #include <windows.h>
@@ -21,7 +22,7 @@
 #define DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 ((DPI_AWARENESS_CONTEXT)-4)
 #endif
 
-#define MC_TITLE L"Minecraft C · v0.3.1 · 第三阶段"
+#define MC_TITLE L"Minecraft C · v" MC_VERSION L" · 第三阶段"
 
 static App *g_app = NULL;
 static bool g_hand_cursor = false;

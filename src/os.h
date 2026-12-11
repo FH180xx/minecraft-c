@@ -17,6 +17,5 @@ void os_copy_clipboard(const char *utf8);
 const char *os_get_clipboard_utf8(char *buf, size_t cap);
 /* Reads the current back buffer and writes a PNG. Returns false on failure. */
 bool os_save_screenshot(int w, int h, const char *path_utf8);
-bool os_make_screenshot_dir(void);
 
 #endif

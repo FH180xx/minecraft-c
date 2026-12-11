@@ -19,8 +19,6 @@ bool trace_enabled(void);
 
 /* Appends one line (fmt is printf-style). No-op when disabled. */
 void trace_add(const char *fmt, ...);
-void trace_clear(void);
-
 size_t trace_count(void);
 const char *trace_line(size_t index); /* 0 = oldest */
 

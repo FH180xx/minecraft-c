@@ -72,7 +72,7 @@ static void sink_click(Sink *s, const char *url)
 /* --------------------------------------------------------------- style ----- */
 
 typedef struct {
-    const char *color;   /* "c" or a #rrggbb literal in legacy form, or NULL */
+    char color[32];      /* "c" 或 #rrggbb 字面量，空串表示未指定；定长避免每条消息泄漏 */
     bool bold;
     bool italic;
     bool underlined;
@@ -337,7 +337,8 @@ static void component_json_object(JP *j, Style st, Sink *out, int depth)
         } else if (strcmp(key, "color") == 0) {
             char c[32];
             if (jp_str(j, c, sizeof(c))) {
-                st.color = c[0] != 0 ? _strdup(c) : NULL;
+                _snprintf(st.color, sizeof(st.color), "%s", c);
+                st.color[sizeof(st.color) - 1] = 0;
             } else {
                 skip_value(j);
             }
@@ -534,7 +535,8 @@ static void nbt_compound(NB *b, Sink *out, Style st, int depth, bool root)
         if (strcmp(key, "color") == 0 && (tag == 8 || tag == 10)) {
             char c[32];
             nbt_string(b, c, sizeof(c));
-            s2.color = c[0] != 0 ? _strdup(c) : NULL;
+            _snprintf(s2.color, sizeof(s2.color), "%s", c);
+            s2.color[sizeof(s2.color) - 1] = 0;
             continue;
         }
         if (strcmp(key, "bold") == 0 && tag == 1) {
@@ -574,9 +576,19 @@ static void nbt_compound(NB *b, Sink *out, Style st, int depth, bool root)
             continue;
         }
         if ((strcmp(key, "extra") == 0 || strcmp(key, "with") == 0) && tag == 9) {
-            int elem = (int)*b->p++;
-            int count = nbt_i32(b);
+            int elem;
+            int count;
             int k;
+            if (b->p >= b->end) {
+                b->bad = true;
+                return;
+            }
+            elem = (int)*b->p++;
+            count = nbt_i32(b);
+            if (count < 0 || b->bad || (size_t)count > (size_t)(b->end - b->p)) {
+                b->bad = true;
+                return;
+            }
             for (k = 0; k < count && !b->bad; ++k) {
                 nbt_payload(b, elem, out, s2, depth + 1);
             }
@@ -618,9 +630,20 @@ static void nbt_skip_named_payload(NB *b, int type)
         break;
     }
     case 9: {
-        int elem = (int)*b->p++;
-        int count = nbt_i32(b);
+        int elem;
+        int count;
         int k;
+        if (b->p >= b->end) {
+            b->bad = true;
+            return;
+        }
+        elem = (int)*b->p++;
+        count = nbt_i32(b);
+        /* 每个元素至少占 1 字节，长度超过剩余字节即为伪造数据 */
+        if (count < 0 || b->bad || (size_t)count > (size_t)(b->end - b->p)) {
+            b->bad = true;
+            return;
+        }
         for (k = 0; k < count && !b->bad; ++k) {
             nbt_skip_named_payload(b, elem);
         }
@@ -667,6 +690,11 @@ static void nbt_skip_named_payload(NB *b, int type)
 
 static void nbt_payload(NB *b, int type, Sink *out, Style st, int depth)
 {
+    if (depth > 16) {
+        /* 深层嵌套的伪造 NBT 会撑爆调用栈 */
+        b->bad = true;
+        return;
+    }
     if (type == 8) {
         char text[1024];
         nbt_string(b, text, sizeof(text));
@@ -680,9 +708,19 @@ static void nbt_payload(NB *b, int type, Sink *out, Style st, int depth)
         return;
     }
     if (type == 9) {
-        int elem = (int)*b->p++;
-        int count = nbt_i32(b);
+        int elem;
+        int count;
         int k;
+        if (b->p >= b->end) {
+            b->bad = true;
+            return;
+        }
+        elem = (int)*b->p++;
+        count = nbt_i32(b);
+        if (count < 0 || b->bad || (size_t)count > (size_t)(b->end - b->p)) {
+            b->bad = true;
+            return;
+        }
         for (k = 0; k < count && !b->bad; ++k) {
             nbt_payload(b, elem, out, st, depth + 1);
         }
@@ -724,10 +762,13 @@ void chat_component_nbt_ex(const unsigned char *data, size_t len, char *out, siz
             sink_str(&sink, text);
         } else if (root == 10) {
             nbt_compound(&b, &sink, st, 0, false);
-        } else if (root == 9) {
+        } else if (root == 9 && b.p < b.end) {
             int elem = (int)*b.p++;
             int count = nbt_i32(&b);
             int k;
+            if (count < 0 || b.bad || (size_t)count > (size_t)(b.end - b.p)) {
+                b.bad = true;
+            }
             for (k = 0; k < count && !b.bad; ++k) {
                 nbt_payload(&b, elem, &sink, st, 1);
             }

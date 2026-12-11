@@ -86,6 +86,4 @@ void login_draw(Login *l, const MsaSnapshot *snap);
 void login_open_dialog(Login *l);
 void login_close_dialog(Login *l);
 void login_restart(Login *l);
-void login_open_trace(Login *l);
-
 #endif /* MC_LOGIN_H */

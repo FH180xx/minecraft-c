@@ -51,7 +51,7 @@ int net_varint_write(unsigned char *out, int value)
     return n;
 }
 
-int net_varint_read_socket(int sock, int *value)
+static int net_varint_read_socket(int sock, int *value)
 {
     int result = 0;
     int shift = 0;

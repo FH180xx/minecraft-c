@@ -17,6 +17,8 @@ static bool g_enabled;
 static CRITICAL_SECTION g_cs;
 static bool g_inited;
 
+static void trace_clear(void);
+
 void trace_init(void)
 {
     if (g_inited) {
@@ -56,7 +58,7 @@ bool trace_enabled(void)
     return g_enabled;
 }
 
-void trace_clear(void)
+static void trace_clear(void)
 {
     size_t i;
     if (!g_inited) {

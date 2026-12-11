@@ -99,7 +99,7 @@ static bool wic_decode(IWICImagingFactory *fac, IWICBitmapDecoder *dec, int *w, 
     return ok;
 }
 
-bool tex_load_rgba(const char *utf8_path, int *w, int *h, unsigned char **pixels)
+static bool tex_load_rgba(const char *utf8_path, int *w, int *h, unsigned char **pixels)
 {
     IWICImagingFactory *fac = NULL;
     IWICBitmapDecoder *dec = NULL;

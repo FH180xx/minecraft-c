@@ -109,7 +109,6 @@ void world_free(World *w);
 void world_generate(World *w);
 void world_build_meshes(World *w);
 /* Time-sliced variant: begin, then call step once per frame until it returns 0. */
-void world_mesh_begin(World *w);
 /* --- server chunk window (absolute chunk coordinates) --------------------- */
 
 /* Anchors the local 8x8 window: local chunk (0,0) is absolute chunk (cx,cz).
@@ -136,7 +135,6 @@ int world_flush_meshes(World *w, float fx, float fz, int budget);
 void world_compute_spawn(World *w);
 
 BlkId world_get(const World *w, int x, int y, int z);
-unsigned char world_sky_get(const World *w, int x, int y, int z);
 void world_update_light(World *w);
 void world_set(World *w, int x, int y, int z, BlkId id);
 bool world_solid(const World *w, int x, int y, int z);

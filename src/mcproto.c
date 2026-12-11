@@ -300,7 +300,7 @@ bool mc_read_frame(int sock, int compression, McCipher *cipher, unsigned char **
     *out = NULL;
     *out_len = 0;
 
-    /* VarInt frame length */
+    /* VarInt frame length（用无符号累加，避免恶意 5 字节 VarInt 触发有符号溢出） */
     while (n < 5) {
         unsigned char b = 0;
         if (!read_plain(sock, cipher, &b, 1)) {
@@ -311,7 +311,7 @@ bool mc_read_frame(int sock, int compression, McCipher *cipher, unsigned char **
             return false;
         }
         n++;
-        length |= (int)(b & 0x7F) << shift;
+        length |= (int)((unsigned int)(b & 0x7F) << shift);
         shift += 7;
         if ((b & 0x80) == 0) {
             break;
@@ -344,11 +344,20 @@ bool mc_read_frame(int sock, int compression, McCipher *cipher, unsigned char **
         size_t head = 0;
         while (head < (size_t)length && head < 5) {
             unsigned char b = payload[head++];
-            uncompressed |= (int)(b & 0x7F) << sh;
+            uncompressed |= (int)((unsigned int)(b & 0x7F) << sh);
             sh += 7;
             if ((b & 0x80) == 0) {
                 break;
             }
+        }
+        /* 服务端可控的“解压后长度”：必须为正且不超过帧上限，否则视为恶意包 */
+        if (uncompressed < 0 || uncompressed > 8 * 1024 * 1024) {
+            free(payload);
+            if (err) {
+                _snprintf(err, err_cap, "解压长度异常（%d）", uncompressed);
+                err[err_cap - 1] = 0;
+            }
+            return false;
         }
         if (uncompressed == 0) {
             size_t n2 = (size_t)length - head;

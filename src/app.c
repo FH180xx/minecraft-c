@@ -11,13 +11,14 @@
 #include "itemdb.h"
 #include "log.h"
 #include "md5.h"
-#include <shellapi.h>
 #include "os.h"
 #include "skinsite.h"
 #include "trace.h"
 #include "text.h"
 #include "ui.h"
+#include "version.h"
 
+#include <shellapi.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -1434,7 +1435,7 @@ bool app_init(App *app, const AppOptions *opts)
                   "%s", "eyJhbGciOiJIUzI1NiJ9.fake.minecraft.token.0123456789ABCDEF");
         _snprintf(app->account.xuid, sizeof(app->account.xuid), "%s", "2535400000000000");
     }
-    mc_logf("app: build v0.3.1 · %s %s · 3D world + pause", __DATE__, __TIME__);
+    mc_logf("app: build v" MC_VERSION " · %s %s · 3D world + pause", __DATE__, __TIME__);
     mc_logf("app: init ok, login kind=%s user=%s", launcher_kind_name(&app->login),
             app->login.username);
     if (app->opts.host_lan) {
@@ -1453,7 +1454,7 @@ bool app_init(App *app, const AppOptions *opts)
     }
     if (app->opts.chatdemo) {
         ChatState *cs = chat_global();
-        push_chat_line("§7[MinecraftC] §f客户端标识已发送：§bMinecraftC/0.3.1");
+        push_chat_line("§7[MinecraftC] §f客户端标识已发送：§bMinecraftC/" MC_VERSION);
         push_chat_line("§a绿 §c红 §e黄 §b青 §d粉 §6金 §9蓝 §8深灰");
         push_chat_line("§l粗体§r §n下划线§r §m删除线§r §l§o粗斜体§r");
         push_chat_line("§k乱码乱码§r §7普通灰色文本 §f白色");

@@ -38,7 +38,4 @@ void cred_clear(const char *path);
 bool cred_exists(const char *path);
 
 /* Exposed for the test: raw DPAPI wrappers. */
-bool cred_protect(const void *plain, size_t len, unsigned char **out, size_t *out_len);
-bool cred_unprotect(const void *blob, size_t len, unsigned char **out, size_t *out_len);
-
 #endif /* MC_CREDENTIALS_H */

@@ -10,6 +10,7 @@
 #include "http.h"
 #include "mcproto.h"
 #include "trace.h"
+#include "version.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -107,7 +108,7 @@ void join_init(JoinSession *js)
     js->game_mode = -1;
 }
 
-void join_free_chunks(JoinSession *js)
+static void join_free_chunks(JoinSession *js)
 {
     int i;
     for (i = 0; i < JOIN_CHUNK_MAX; ++i) {
@@ -2327,9 +2328,9 @@ static DWORD WINAPI join_worker(LPVOID param)
                         mw_init(&bw, out2, sizeof(out2));
                         mw_varint(&bw, 0x02); /* configuration custom_payload */
                         mw_string(&bw, "minecraft:brand");
-                        mw_string(&bw, "MinecraftC/0.3.1");
+                        mw_string(&bw, "MinecraftC/" MC_VERSION);
                         if (send_packet(sock, compression, &cipher, &bw)) {
-                            trace_add("[join] 已发送客户端标识 MinecraftC/0.3.1");
+                            trace_add("[join] 已发送客户端标识 MinecraftC/" MC_VERSION);
                         }
                     }
                 }

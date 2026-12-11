@@ -324,7 +324,7 @@ int item_total_armor(const Inventory *inv)
     return total;
 }
 
-bool item_matches_tag(unsigned short id, unsigned char tag)
+static bool item_matches_tag(unsigned short id, unsigned char tag)
 {
     const char *n;
     if (id == 0 || id >= MC_KIND_COUNT) {
@@ -1086,7 +1086,7 @@ void inventory_reset(Inventory *inv)
     inv->dirty = false;
 }
 
-void inventory_seed_start_kit(Inventory *inv)
+static void inventory_seed_start_kit(Inventory *inv)
 {
     static const unsigned short kit[INV_HOTBAR] = {BLK_GRASS, BLK_DIRT,  BLK_STONE, BLK_COBBLE,
                                                    BLK_PLANKS, BLK_LOG,  BLK_LEAVES, BLK_SAND,
@@ -1190,7 +1190,7 @@ bool inventory_persist_enabled(void)
     return g_persist;
 }
 
-bool inventory_load(Inventory *inv)
+static bool inventory_load(Inventory *inv)
 {
     FILE *f;
     char magic[8];

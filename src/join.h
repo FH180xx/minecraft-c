@@ -176,8 +176,6 @@ void join_shutdown(JoinSession *js);
 bool join_start(JoinSession *js, const char *host, unsigned short port, const char *username,
                 const char *uuid_undashed, const char *mc_access_token);
 void join_cancel(JoinSession *js);
-void join_free_chunks(JoinSession *js);
-
 typedef struct {
     int phase;
     int chunk_count;
@@ -272,12 +270,5 @@ int join_fill_world(JoinSession *js, World *w, int *out_center_x, int *out_cente
  * revision already applied to the window. Never clears a chunk that is still
  * valid, so moving inside the window does not rebuild anything. */
 int join_stream_world(JoinSession *js, World *w, int origin_cx, int origin_cz);
-
-
-
-/* Maps a vanilla block-state id onto this renderer's block ids (0 = air). */
-/* Converts the server's player position into this world's coordinates. */
-/* Converts the server's player position into this world's coordinates. */
-unsigned short join_block_from_state(int state_id);
 
 #endif /* MC_JOIN_H */

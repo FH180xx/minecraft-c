@@ -28,13 +28,10 @@ typedef struct {
     int input_len;
 } ChatState;
 
-double chat_now(void);
-
 /* The one log the UI draws; the network thread pushes into it. */
 ChatState *chat_global(void);
 void push_chat_line(const char *fmt_text);
 
-void chat_push(ChatState *c, const char *fmt_text);
 void chat_push_link(ChatState *c, const char *fmt_text, const char *click);
 /* Clickable links: a visible http(s) URL in the line becomes clickable. */
 bool chat_line_link_at(ChatState *c, float mx, float my, char *out, int cap);

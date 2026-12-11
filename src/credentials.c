@@ -38,7 +38,7 @@ static DATA_BLOB entropy_blob(void)
     return b;
 }
 
-bool cred_protect(const void *plain, size_t len, unsigned char **out, size_t *out_len)
+static bool cred_protect(const void *plain, size_t len, unsigned char **out, size_t *out_len)
 {
     DATA_BLOB in;
     DATA_BLOB ent = entropy_blob();
@@ -63,7 +63,7 @@ bool cred_protect(const void *plain, size_t len, unsigned char **out, size_t *ou
     return true;
 }
 
-bool cred_unprotect(const void *blob, size_t len, unsigned char **out, size_t *out_len)
+static bool cred_unprotect(const void *blob, size_t len, unsigned char **out, size_t *out_len)
 {
     DATA_BLOB in;
     DATA_BLOB ent = entropy_blob();

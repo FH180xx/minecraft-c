@@ -75,6 +75,4 @@ bool assets_apply(AssetGate *g);
 
 bool assets_ready(const AssetGate *g);
 bool assets_open_folder(AssetGate *g);
-void assets_reset(AssetGate *g);
-
 #endif /* MC_GAMEASSETS_H */

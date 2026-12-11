@@ -56,7 +56,7 @@ $cflags = @(
     "-I$srcDir",
     '-finput-charset=UTF-8', '-fexec-charset=UTF-8'
 )
-$ldflags = @('-lopengl32', '-lgdi32', '-luser32', '-lshell32', '-lwinhttp', '-lwindowscodecs', '-lole32', '-lws2_32', '-lbcrypt -lcrypt32')
+$ldflags = @('-lopengl32', '-lgdi32', '-luser32', '-lshell32', '-lwinhttp', '-lwindowscodecs', '-lole32', '-lws2_32', '-lbcrypt', '-lcrypt32')
 $subsystem = if ($Console) { '-mconsole' } else { '-mwindows' }
 
 Write-Host "gcc     : $Gcc"

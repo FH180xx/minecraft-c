@@ -149,7 +149,7 @@ void login_restart(Login *l)
     login_open_dialog(l);
 }
 
-void login_open_trace(Login *l)
+static void login_open_trace(Login *l)
 {
     l->trace_open = true;
     l->trace_scroll = 1e6f; /* start pinned to the newest lines */

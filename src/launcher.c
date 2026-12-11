@@ -106,7 +106,7 @@ void launcher_parse(LoginInfo *li, int argc, char **argv)
     }
 }
 
-LoginKind launcher_kind(const LoginInfo *li)
+static LoginKind launcher_kind(const LoginInfo *li)
 {
     if (!li->has_username && !li->has_uuid && !li->has_token && !li->has_user_type) {
         return LOGIN_GUEST;

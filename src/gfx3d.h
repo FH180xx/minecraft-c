@@ -34,9 +34,6 @@ Mat4 mat4_ortho(float l, float r, float b, float t, float znear, float zfar);
 Mat4 mat4_look_at(Vec3 eye, Vec3 center, Vec3 up);
 Mat4 mat4_translate(float x, float y, float z);
 
-/* Combined rotation for a first-person camera: yaw around +Y, then pitch. */
-Mat4 mat4_camera_rot(float yaw_deg, float pitch_deg);
-
 /* Projection helper: world point -> screen pixels (origin top-left). */
 bool gfx3d_project(Mat4 view, Mat4 proj, Vec3 p, float *sx, float *sy);
 

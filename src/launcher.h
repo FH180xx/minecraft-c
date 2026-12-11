@@ -46,7 +46,6 @@ typedef enum {
 
 void launcher_parse(LoginInfo *li, int argc, char **argv);
 
-LoginKind launcher_kind(const LoginInfo *li);
 const char *launcher_kind_name(const LoginInfo *li); /* 微软账户 / Mangjong / 离线 ... */
 const char *launcher_tag(const LoginInfo *li); /* 正版 / 离线 / 访客 */
 

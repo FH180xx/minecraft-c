@@ -15,6 +15,8 @@
 #endif
 
 #define MC_USER_AGENT L"MinecraftC/0.1"
+/* 响应体上限：登录接口的正常响应只有几 KB，服务器返回超大内容时直接拒绝 */
+#define HTTP_MAX_BODY (16u * 1024u * 1024u)
 
 void http_url_encode(const char *in, char *out, size_t cap)
 {
@@ -228,7 +230,14 @@ static bool http_request(const wchar_t *verb, const wchar_t *host, const wchar_t
         used += got;
         out->body[used] = 0;
         if (used + 1 >= cap - 1) {
-            char *bigger = (char *)realloc(out->body, cap * 2);
+            char *bigger;
+            if (cap >= HTTP_MAX_BODY) {
+                _snprintf(out->error, sizeof(out->error), "响应体过大（超过 %u MB）",
+                          (unsigned)(HTTP_MAX_BODY / (1024u * 1024u)));
+                out->error[sizeof(out->error) - 1] = 0;
+                goto done;
+            }
+            bigger = (char *)realloc(out->body, cap * 2);
             if (bigger == NULL) {
                 goto done;
             }

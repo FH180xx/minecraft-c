@@ -289,10 +289,17 @@ bool mczip_read(const McZip *z, int index, unsigned char **out, size_t *out_len)
         }
     }
     if (z->ent[index].method == 0) {
-        if (comp != NULL) {
-            memcpy(dst, comp, (size_t)z->ent[index].comp);
+        size_t stored = (size_t)z->ent[index].comp;
+        /* 声明尺寸与数据必须一致，否则是损坏/伪造的条目 */
+        if (stored > want) {
+            free(comp);
+            free(dst);
+            return false;
         }
-        got = (size_t)z->ent[index].comp;
+        if (comp != NULL && stored > 0) {
+            memcpy(dst, comp, stored);
+        }
+        got = stored;
     } else if (z->ent[index].method == 8) {
         long n = deflate_inflate(comp, (size_t)z->ent[index].comp, dst, want + 1);
         got = n > 0 ? (size_t)n : 0;
@@ -300,11 +307,15 @@ bool mczip_read(const McZip *z, int index, unsigned char **out, size_t *out_len)
         got = 0;
     }
     free(comp);
+    if (got > want) {
+        free(dst);
+        return false;
+    }
     if (got == 0 && want != 0) {
         free(dst);
         return false;
     }
-    dst[got < want ? got : want] = 0;
+    dst[got] = 0;
     *out = dst;
     *out_len = got;
     return true;

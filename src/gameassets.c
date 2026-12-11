@@ -43,6 +43,8 @@ static const char *FOLDER_ITEM = "物品模型";
 static const char *FOLDER_ENTITY = "实体模型";
 static const char *FOLDER_SOUND = "音效";
 
+static void assets_reset(AssetGate *g);
+
 /* ------------------------------------------------------------------ paths --- */
 
 static bool utf8_to_wide(const char *s, WCHAR *out, int cap)
@@ -1304,7 +1306,7 @@ bool assets_open_folder(AssetGate *g)
     return (INT_PTR)r > 32;
 }
 
-void assets_reset(AssetGate *g)
+static void assets_reset(AssetGate *g)
 {
     if (g->thread != NULL) {
         WaitForSingleObject(g->thread, 30000);

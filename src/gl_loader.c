@@ -62,7 +62,7 @@ bool gl_load_procs(void)
 /* One compile/link path for every program in the project: the world, the
  * shadow map, the entity models and the two UI shaders all go through here, so
  * a driver's (useless) error log always ends up in mc.log with a label. */
-GLuint mc_gl_compile(GLenum type, const char *src, const char *label)
+static GLuint mc_gl_compile(GLenum type, const char *src, const char *label)
 {
     GLuint sh = glCreateShader(type);
     GLint ok = 0;

@@ -13,6 +13,7 @@
 #include "os.h"
 #include "text.h"
 #include "ui.h"
+#include "version.h"
 #include "widgets.h"
 
 #include <windows.h>
@@ -1156,7 +1157,7 @@ void menu_draw(Menu *m, const LoginInfo *li, const Account *acct)
     draw_account_card(m, li, acct);
     draw_hero(m);
 
-    ui_text(m->footer_l.x, m->footer_l.y, "MINECRAFT C · v0.3.1", lab,
+    ui_text(m->footer_l.x, m->footer_l.y, "MINECRAFT C · v" MC_VERSION, lab,
             color_alpha(g_pal.on_surface_variant, 0.70f));
     ui_text_right(rect_right(m->footer_r), m->footer_r.y, "F2 截图   Esc 关闭弹窗", lab,
                   color_alpha(g_pal.on_surface_variant, 0.55f));

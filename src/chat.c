@@ -18,7 +18,7 @@
 static ChatState g_chat;
 static volatile LONG g_lock = 0;
 
-double chat_now(void)
+static double chat_now(void)
 {
     return (double)GetTickCount() / 1000.0;
 }
@@ -88,7 +88,7 @@ static void chat_find_link(const char *text, char *out, int cap)
     out[n] = 0;
 }
 
-void chat_push(ChatState *c, const char *fmt_text)
+static void chat_push(ChatState *c, const char *fmt_text)
 {
     ChatLine *l;
     if (fmt_text == NULL || fmt_text[0] == 0) {

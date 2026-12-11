@@ -53,8 +53,6 @@ bool net_send_all(int sock, const void *data, size_t len, char *err, size_t cap)
 /* VarInt helpers. net_varint_write returns the byte count (1..5). */
 int net_varint_write(unsigned char *out, int value);
 /* Reads one VarInt from a socket; returns bytes read, 0 on error/timeout. */
-int net_varint_read_socket(int sock, int *value);
-
 /* Writes a length-prefixed packet: varint(len) + body. */
 int net_frame(unsigned char *out, const unsigned char *body, int body_len);
 

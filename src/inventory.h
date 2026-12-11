@@ -143,11 +143,9 @@ typedef struct {
 
 void inventory_init(Inventory *inv, const char *path);
 void inventory_reset(Inventory *inv);
-void inventory_seed_start_kit(Inventory *inv);
 /* Screenshot/demo helper: a rich but entirely optional profile (never used for
  * a normal launch). */
 void inventory_seed_demo(Inventory *inv);
-bool inventory_load(Inventory *inv);
 bool inventory_save(Inventory *inv);
 /* Turns the inventory.dat writes off/on. The shell disables them while the
  * backpack is owned by a server session (window 0 is the only source then). */
@@ -163,7 +161,6 @@ unsigned short item_max_stack(unsigned short id);
 int item_armor_slot(unsigned short id);
 int item_armor_points(unsigned short id);
 int item_total_armor(const Inventory *inv);
-bool item_matches_tag(unsigned short id, unsigned char tag);
 unsigned short inventory_find_block(const char *name);
 /* Server registry name ("minecraft:iron_sword") -> local item id, or 0. */
 unsigned short inventory_find_item(const char *name);

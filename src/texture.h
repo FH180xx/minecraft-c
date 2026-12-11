@@ -27,8 +27,6 @@ typedef struct {
 } TexLayer;
 
 /* Decodes one PNG into RGBA8. Caller frees. */
-bool tex_load_rgba(const char *utf8_path, int *w, int *h, unsigned char **pixels);
-
 /* Decodes a PNG that is already in memory (a jar entry). Caller frees. */
 bool tex_decode_rgba_mem(const void *data, size_t len, int *w, int *h, unsigned char **pixels);
 

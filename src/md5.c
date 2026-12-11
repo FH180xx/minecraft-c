@@ -141,7 +141,7 @@ void md5_bytes(const void *data, size_t len, unsigned char out[16])
     md5_final(&ctx, out);
 }
 
-void uuid_format(const unsigned char raw[16], char out[37])
+static void uuid_format(const unsigned char raw[16], char out[37])
 {
     _snprintf(out, 37,
               "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x", raw[0],
